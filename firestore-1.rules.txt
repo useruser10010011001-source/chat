@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /chats/{chatId}/messages/{messageId} {
+      function isMember() {
+        return request.auth != null
+          && chatId.split('_').size() == 2
+          && request.auth.uid in chatId.split('_');
+      }
+      allow read: if isMember();
+      allow create: if isMember()
+        && request.resource.data.keys().hasOnly(['text', 'sender', 'time'])
+        && request.resource.data.sender == request.auth.uid
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 1000
+        && request.resource.data.time == request.time;
+    }
+  }
+}

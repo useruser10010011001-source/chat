@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شات تجريبي</title>
+<style>
+:root{color-scheme:light;--bg:#e8eef3;--card:#fff;--ink:#14263a;--mine:#1f5fbf;--mineink:#fff;--line:#c5d2de}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1b2a;--card:#1a2a3d;--ink:#e8f0f8;--mine:#3b7ddd;--mineink:#fff;--line:#2f445c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:480px;margin:auto;height:100dvh;display:flex;flex-direction:column;padding:12px;gap:10px}
+h1{margin:0;font-size:1.3rem}
+input,button{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-width:0}
+button{background:var(--mine);color:var(--mineink);border:0;cursor:pointer}
+section{display:flex;flex-direction:column;gap:10px}
+[hidden]{display:none!important}
+#chat{flex:1;min-height:0}
+#list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.msg{background:var(--card);padding:8px 12px;border-radius:14px;max-width:80%;align-self:flex-end;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.me{background:var(--mine);color:var(--mineink);align-self:flex-start}
+.row{display:flex;gap:8px}.row input{flex:1}
+code{overflow-wrap:anywhere;user-select:all}
+#error{color:#d33}
+</style>
+</head>
+<body>
+<main>
+  <h1>شات تجريبي</h1>
+  <div id="error" role="alert"></div>
+
+  <section id="auth">
+    <input id="email" type="email" placeholder="البريد الإلكتروني">
+    <input id="pass" type="password" placeholder="كلمة السر (6 أحرف على الأقل)">
+    <button id="login">دخول</button>
+    <button id="signup">إنشاء حساب</button>
+  </section>
+
+  <section id="pick" hidden>
+    <div>رمزك (أرسله لصديقك):<br><code id="myid"></code></div>
+    <input id="friend" placeholder="الصق رمز صديقك">
+    <button id="open">فتح المحادثة</button>
+  </section>
+
+  <section id="chat" hidden>
+    <div id="list"></div>
+    <div class="row">
+      <input id="text" maxlength="1000" placeholder="اكتب رسالة">
+      <button id="send">إرسال</button>
+    </div>
+  </section>
+
+  <button id="logout" hidden>خروج</button>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
